@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mr Skeng | This Is The Life You Want</title>
+  <meta name="description" content="Mr Skeng — luxury lifestyle, trading, and the grind. Work for it." />
+  <meta property="og:title" content="Mr Skeng" />
+  <meta property="og:description" content="This is the life you want. Work for it." />
+  <meta property="og:image" content="assets/hero.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --card: #111;
+      --gold: #c9a962;
+      --gold-dim: #a88b4a;
+      --text: #f5f5f5;
+      --muted: #999;
+      --border: #222;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img, video { max-width: 100%; display: block; }
+    .container { width: min(1100px, 92%); margin: 0 auto; }
+
+    /* Nav */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 1.1rem 0;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s;
+    }
+    nav.scrolled { border-color: var(--border); }
+    nav .container {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 600; letter-spacing: 0.08em;
+      color: var(--gold);
+    }
+    .nav-links { display: flex; gap: 1.8rem; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.04em; }
+    .nav-links a { color: var(--muted); transition: color 0.2s; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      background: var(--gold); color: #0a0a0a; padding: 0.55rem 1.2rem;
+      border-radius: 2px; font-weight: 600; font-size: 0.8rem;
+      letter-spacing: 0.05em; transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--gold-dim); }
+
+    /* Hero */
+    .hero {
+      position: relative; min-height: 100vh;
+      display: flex; align-items: flex-end; justify-content: center;
+      padding-bottom: 5rem;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('assets/hero.jpg') center/cover no-repeat;
+    }
+    .hero-bg::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0.4) 40%, rgba(10,10,10,0.2) 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 2; text-align: center;
+      max-width: 720px; padding: 0 1rem;
+    }
+    .hero-content h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      font-weight: 400; line-height: 1.15; letter-spacing: 0.02em;
+      margin-bottom: 0.6rem;
+    }
+    .hero-content h1 span { display: block; font-style: italic; color: var(--gold); }
+    .hero-content p {
+      font-size: 1.05rem; color: var(--muted); font-weight: 300;
+      max-width: 420px; margin: 0 auto 2rem;
+    }
+    .btn {
+      display: inline-block; padding: 0.9rem 2rem;
+      background: var(--gold); color: #0a0a0a;
+      font-weight: 600; font-size: 0.85rem; letter-spacing: 0.08em;
+      border-radius: 2px; transition: transform 0.2s, background 0.2s;
+    }
+    .btn:hover { background: var(--gold-dim); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent; border: 1px solid var(--gold); color: var(--gold);
+      margin-left: 0.8rem;
+    }
+    .btn-outline:hover { background: var(--gold); color: #0a0a0a; }
+
+    /* Sections */
+    section { padding: 5.5rem 0; }
+    .section-label {
+      font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 0.6rem; font-weight: 500;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 400;
+      margin-bottom: 1rem;
+    }
+    .section-desc { color: var(--muted); max-width: 520px; margin-bottom: 2.5rem; font-weight: 300; }
+
+    /* Lifestyle grid */
+    .lifestyle-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+    }
+    .lifestyle-card {
+      position: relative; overflow: hidden; border-radius: 4px;
+      aspect-ratio: 3/4; background: var(--card);
+    }
+    .lifestyle-card img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .lifestyle-card:hover img { transform: scale(1.06); }
+    .lifestyle-card .overlay {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 1.4rem; background: linear-gradient(transparent, rgba(0,0,0,0.85));
+    }
+    .lifestyle-card .overlay span {
+      font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold);
+    }
+
+    /* Trading */
+    .trading-wrap {
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2.5rem; align-items: center;
+    }
+    @media (max-width: 800px) {
+      .trading-wrap { grid-template-columns: 1fr; }
+    }
+    .video-wrap {
+      border-radius: 6px; overflow: hidden; border: 1px solid var(--border);
+      background: #000;
+    }
+    .video-wrap video { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+    .trading-points { list-style: none; margin-top: 1.5rem; }
+    .trading-points li {
+      padding: 0.7rem 0; border-bottom: 1px solid var(--border);
+      font-size: 0.95rem; color: var(--muted); display: flex; gap: 0.8rem; align-items: flex-start;
+    }
+    .trading-points li::before {
+      content: '→'; color: var(--gold); flex-shrink: 0;
+    }
+
+    /* Bet / 1win */
+    .bet-section {
+      background: linear-gradient(135deg, #111 0%, #0d0d0d 100%);
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    }
+    .bet-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center;
+    }
+    @media (max-width: 800px) {
+      .bet-grid { grid-template-columns: 1fr; }
+    }
+    .bet-img {
+      border-radius: 6px; overflow: hidden; border: 1px solid var(--border);
+    }
+    .bet-img img { width: 100%; height: auto; object-fit: cover; }
+
+    /* YouTube */
+    .yt-card {
+      display: flex; gap: 1.5rem; align-items: center;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 6px; padding: 1.5rem; max-width: 640px;
+    }
+    .yt-card img {
+      width: 120px; height: 120px; object-fit: cover; border-radius: 4px; flex-shrink: 0;
+    }
+    .yt-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; margin-bottom: 0.3rem; }
+    .yt-card p { color: var(--muted); font-size: 0.9rem; margin-bottom: 0.8rem; }
+
+    /* Footer */
+    footer {
+      padding: 3rem 0 2rem; border-top: 1px solid var(--border);
+      text-align: center;
+    }
+    footer .logo { margin-bottom: 0.8rem; display: inline-block; }
+    footer p { color: var(--muted); font-size: 0.85rem; }
+    footer .links { margin: 1.2rem 0; display: flex; justify-content: center; gap: 1.5rem; font-size: 0.85rem; }
+    footer .links a { color: var(--muted); }
+    footer .links a:hover { color: var(--gold); }
+
+    /* Mobile nav */
+    .menu-btn {
+      display: none; background: none; border: none; color: var(--text);
+      font-size: 1.4rem; cursor: pointer;
+    }
+    @media (max-width: 700px) {
+      .nav-links { display: none; }
+      .menu-btn { display: block; }
+      .nav-cta { display: none; }
+      .hero-content .btn-outline { display: block; margin: 0.8rem auto 0; width: fit-content; }
+    }
+  </style>
+</head>
+<body>
+  <nav id="nav">
+    <div class="container">
+      <a href="#" class="logo">MR SKENG</a>
+      <div class="nav-links">
+        <a href="#lifestyle">Lifestyle</a>
+        <a href="#trading">Trading</a>
+        <a href="#play">Play</a>
+        <a href="#yt">YouTube</a>
+      </div>
+      <a href="#play" class="nav-cta" id="navCta">JOIN 1WIN</a>
+      <button class="menu-btn" aria-label="Menu" onclick="document.querySelector('.nav-links').style.display = document.querySelector('.nav-links').style.display === 'flex' ? 'none' : 'flex'">☰</button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <h1>This is the life you want<br><span>Work for it</span></h1>
+      <p>Luxury. Discipline. Results. The Mr Skeng standard.</p>
+      <div>
+        <a href="#play" class="btn" id="heroCta">Get Started</a>
+        <a href="#trading" class="btn btn-outline">Watch Trading</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="lifestyle">
+    <div class="container">
+      <div class="section-label">The Standard</div>
+      <h2 class="section-title">Lifestyle</h2>
+      <p class="section-desc">Gucci, Prada, Burberry — the details matter. Live the life, earn the life.</p>
+      <div class="lifestyle-grid">
+        <div class="lifestyle-card">
+          <img src="assets/gucci.jpg" alt="Gucci" loading="lazy" />
+          <div class="overlay"><span>Gucci</span></div>
+        </div>
+        <div class="lifestyle-card">
+          <img src="assets/prada.jpg" alt="Prada" loading="lazy" />
+          <div class="overlay"><span>Prada</span></div>
+        </div>
+        <div class="lifestyle-card">
+          <img src="assets/burberry.jpg" alt="Burberry" loading="lazy" />
+          <div class="overlay"><span>Burberry</span></div>
+        </div>
+        <div class="lifestyle-card">
+          <img src="assets/flat.jpg" alt="Lifestyle" loading="lazy" />
+          <div class="overlay"><span>The View</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="trading">
+    <div class="container">
+      <div class="trading-wrap">
+        <div>
+          <div class="section-label">Markets</div>
+          <h2 class="section-title">Live Trading</h2>
+          <p class="section-desc">Real sessions. Real decisions. No fluff — just the work.</p>
+          <ul class="trading-points">
+            <li>Live market analysis and entries</li>
+            <li>Risk management first</li>
+            <li>Consistency over hype</li>
+          </ul>
+        </div>
+        <div class="video-wrap">
+          <video controls playsinline poster="assets/t1.jpg" preload="metadata">
+            <source src="assets/trading-live.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bet-section" id="play">
+    <div class="container">
+      <div class="bet-grid">
+        <div class="bet-img">
+          <img src="assets/bet.jpg" alt="1win" loading="lazy" />
+        </div>
+        <div>
+          <div class="section-label">Play</div>
+          <h2 class="section-title">Ready to level up?</h2>
+          <p class="section-desc">Join through the official link. Play smart. Stay disciplined.</p>
+          <a href="#" class="btn" id="link1win">Open 1WIN Account</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="yt">
+    <div class="container">
+      <div class="section-label">Content</div>
+      <h2 class="section-title">YouTube</h2>
+      <p class="section-desc">More behind the scenes, pulls, and daily energy.</p>
+      <a href="https://www.youtube.com/@MRSkeng" target="_blank" rel="noopener" class="yt-card">
+        <img src="assets/yt.jpg" alt="YouTube" />
+        <div>
+          <h3>MR Skeng</h3>
+          <p>Subscribe for lifestyle, gaming &amp; the grind.</p>
+          <span style="color:var(--gold);font-size:0.85rem;font-weight:500;">Watch on YouTube →</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <a href="#" class="logo">MR SKENG</a>
+      <div class="links">
+        <a href="#lifestyle">Lifestyle</a>
+        <a href="#trading">Trading</a>
+        <a href="#play">Play</a>
+        <a href="#yt">YouTube</a>
+      </div>
+      <p>© <span id="year"></span> Mr Skeng. Work for it.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll nav
+    window.addEventListener('scroll', () => {
+      document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 40);
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // 1win link — put your affiliate / sign-up URL between the quotes
+    const LINK_1WIN = "";
+
+    function apply1win() {
+      const url = LINK_1WIN.trim() || "#play";
+      ['link1win', 'heroCta', 'navCta'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.href = url;
+          if (url.startsWith('http')) el.target = '_blank';
+        }
+      });
+    }
+    apply1win();
+  </script>
+</body>
+</html>
